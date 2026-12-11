@@ -1,0 +1,49 @@
+{
+  "name": "@xpleria/bit-flow",
+  "version": "0.1.0",
+  "description": "Reactive SignalR data stores",
+  "license": "MIT",
+  "author": "Neil Patrao",
+  "repository": "git+https://github.com/xpleria/xpleria-bit-flow.git",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run --exclude \"tests-e2e/**\"",
+    "test:e2e": "vitest run tests-e2e",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run format:check && npm run lint && npm test && npm run build",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@microsoft/signalr": "^10.0.11"
+  },
+  "peerDependencies": {
+    "rxjs": "^7.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9.0.0",
+    "prettier": "^3.10.2",
+    "rxjs": "^7.8.2",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^5.1.2"
+  }
+}
