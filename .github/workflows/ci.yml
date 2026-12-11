@@ -22,9 +22,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-  # TODO: Enable when the .NET repository is available on GitHub and set its repository/ref.
+  # Runs against the .NET server's main branch (github.com/xpleria/Xpleria.BitFlow).
   e2e:
-    if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +31,7 @@ jobs:
           path: client
       - uses: actions/checkout@v4
         with:
-          repository: xpleria/REPLACE-WITH-DOTNET-REPOSITORY
+          repository: xpleria/Xpleria.BitFlow
           path: server
       - uses: actions/setup-node@v4
         with:
