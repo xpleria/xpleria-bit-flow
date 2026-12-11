@@ -22,3 +22,29 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+  # TODO: Enable when the .NET repository is available on GitHub and set its repository/ref.
+  e2e:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: client
+      - uses: actions/checkout@v4
+        with:
+          repository: xpleria/REPLACE-WITH-DOTNET-REPOSITORY
+          path: server
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: npm ci
+        working-directory: client
+      - run: npm run test:e2e
+        working-directory: client
+        env:
+          BITFLOW_E2E_SERVER_PROJECT: ${{ github.workspace }}/server/test/Xpleria.BitFlow.E2EServer/Xpleria.BitFlow.E2EServer.csproj
